@@ -29,7 +29,7 @@ Una fila por sesión, **antes de empezar**.
 
 En «Necesita», lo normal es una dependencia dura: sin ella no se empieza. En *cursiva*, una blanda.
 
-**La 002 y la 003 se escriben y se prueban sin ventana**, en cuanto exista el formato del modelo. Usan terrenos descritos con una fórmula hasta que el común tenga la lista de piezas (Común 004), que **espera al prototipo** que se está probando fuera de este repositorio. La 004 también lo espera, a través de ella.
+**La 002 y la 003 se escriben y se prueban sin ventana**, en cuanto exista el formato del modelo. Usan terrenos descritos con una fórmula hasta que el común tenga la lista de piezas (Común 004). La 004 sí la necesita.
 
 **La dirección de deslizamiento está en la primera entrega** aunque se pidió solo «Bishop y Spencer». Con la dirección fijada a mano, un talud que no es simétrico puede salir más seguro de lo que es.
 
