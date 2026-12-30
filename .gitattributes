@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Line endings are pinned to LF, in the repository and in the working tree, so that a diff
+# between a Windows and a Linux contributor does not show every line as changed.
+* text=auto eol=lf
+
+# Binary: never touched, never diffed as text.
+*.png binary
+*.jpg binary
+*.ico binary
+*.h5  binary
+*.stl binary
