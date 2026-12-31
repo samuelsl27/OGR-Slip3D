@@ -2,7 +2,7 @@
 
 > Estado: aprobado por la propietaria el 2026-12-30.
 
-Sin código. Cada apartado dice qué requisito cubre. Va con el [plan del común](https://github.com/samuelsl27/OGR-Core3D/blob/main/spec/features/001-esqueleto/plan.md), que se hace a la vez y donde está lo que se ensayó antes de escribirlos.
+Sin código. Cada apartado dice qué requisito cubre. Va con el [plan del común](https://github.com/samuelsl27/OGR-Core3D/blob/main/spec/completed/001-esqueleto/plan.md), que se hace a la vez y donde está lo que se ensayó antes de escribirlos.
 
 ## Decisiones
 
@@ -83,7 +83,7 @@ Windows y Linux en cada cambio; Mac, con una etiqueta o a mano (RF-20). En Linux
 
 ## Bibliotecas nuevas
 
-Las del [plan del común](https://github.com/samuelsl27/OGR-Core3D/blob/main/spec/features/001-esqueleto/plan.md#bibliotecas-nuevas), en la carpeta `.venv` de este repositorio: alrededor de 1 GB más. Ninguna otra.
+Las del [plan del común](https://github.com/samuelsl27/OGR-Core3D/blob/main/spec/completed/001-esqueleto/plan.md#bibliotecas-nuevas), en la carpeta `.venv` de este repositorio: alrededor de 1 GB más. Ninguna otra.
 
 ## Cómo se contestan las tres preguntas
 

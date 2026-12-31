@@ -2,7 +2,7 @@
 
 Programa de OpenGeoRock para la estabilidad de taludes en 3D por equilibrio límite. Es el primero de los cuatro programas 3D, y se apoya en el repositorio que comparten, **el común** (`OGR-Core3D`).
 
-> **Estado: en curso la especificación 001, el esqueleto**, a la vez que la 001 del común. Se compila, se prueba y abre su ventana; todavía no calcula nada.
+> **Estado: hecha la especificación 001, el esqueleto.** Se compila, se prueba y abre su ventana; todavía no calcula nada.
 
 Autor: Samuel Sáez López. Licencia: AGPL-3.0-or-later.
 

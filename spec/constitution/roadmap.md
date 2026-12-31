@@ -10,7 +10,7 @@ Una fila por sesión, **antes de empezar**.
 
 | Qué | Pieza | Desde |
 |---|---|---|
-| [001](../features/001-esqueleto/spec.md), esqueleto, a la vez que la del común | Todas | 2026-12-30 |
+| Nada | | |
 
 ## 1. Primera entrega
 
@@ -20,7 +20,7 @@ Una fila por sesión, **antes de empezar**.
 
 | N.º | Especificación | Funciones | Necesita | Estado |
 |---|---|---|---|---|
-| **001** | **Esqueleto.** Un programa que arranca con la ventana del común, y su propio motor vacío. Comprueba cómo se junta lo compilado de los dos, en Windows y Linux. Pruebas: que no usa a otro programa, que solo usa lo prometido por el común, y que no se publica con el común sin fijar | — | Común 001, a la vez | [Especificación](../features/001-esqueleto/spec.md) y [plan](../features/001-esqueleto/plan.md) aprobados; en [implementación](../features/001-esqueleto/tasks.md) |
+| **001** | **Esqueleto.** Un programa que arranca con la ventana del común, y su propio motor vacío. Comprueba cómo se junta lo compilado de los dos, en Windows y Linux. Pruebas: que no usa a otro programa, que solo usa lo prometido por el común, y que no se publica con el común sin fijar | — | Común 001, a la vez | **Hecha** el 2026-12-31: [especificación](../completed/001-esqueleto/spec.md) y [validación](../completed/001-esqueleto/validacion.md) |
 | **002** | **Factor de seguridad de una superficie dada**: columnas, Bishop y Spencer, con la dirección como incógnita, sobre esferas | CAL-09 (Bishop y Spencer), CAL-10, CAL-12, CAL-13 (esfera) | 001 · Común 002 y 005 · *Común 004* | Sin empezar |
 | **003** | **Búsqueda** en cuadrícula y por refinado, con sus límites y filtros | CAL-15, CAL-18 | 002 | Sin empezar |
 | **004** | **Los datos de Slip3D en la ventana**: resistencia, agua, métodos y búsqueda; calcular, ver por dónde va y parar | — | 003 · Común 004 y 007 | Sin empezar |

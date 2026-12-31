@@ -5,7 +5,7 @@
 
 [Versión en español](README.es.md)
 
-> **Status: the skeleton, in progress.** It compiles, tests itself and opens its window. It computes
+> **Status: the skeleton is done.** It compiles, tests itself and opens its window. It computes
 > nothing yet.
 
 ## What it will do

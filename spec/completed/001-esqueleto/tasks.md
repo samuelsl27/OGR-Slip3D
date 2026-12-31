@@ -44,5 +44,5 @@ En orden de dependencia. Media hora como mucho cada una, la prueba primero, y se
   - Hecho cuando: está escrito qué dijo cada una, y todo vuelve a verde. En [faltas](faltas.md).
 - [x] **T20** Pasar a la v0.1.1 del común, que pone el nombre del programa en la barra de tareas de Windows. Añadida el 2026-12-31, al validar
   - Hecho cuando: la piden Rust y Python, pasan todas las pruebas, y el botón de la barra dice «OGR Slip3D».
-- [ ] **T19** Validación final. Todos los requisitos. Espera a que se cierre la 001 del común
+- [x] **T19** Validación final. Todos los requisitos. Espera a que se cierre la 001 del común
   - Hecho cuando: cada requisito tiene su prueba en verde, el tiempo está medido, está escrito cuánto ocupa cada motor y cuánto se repite, y qué ha salido de las tres preguntas, aquí y en el ADR-0001 del común; y la especificación está en `spec/completed/`.

@@ -5,7 +5,7 @@
 
 [English version](README.md)
 
-> **Estado: el esqueleto, en curso.** Se compila, se prueba y abre su ventana. Todavía no calcula nada.
+> **Estado: hecho el esqueleto.** Se compila, se prueba y abre su ventana. Todavía no calcula nada.
 
 ## Qué hará
 

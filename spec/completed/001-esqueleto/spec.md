@@ -1,6 +1,6 @@
 # Especificación 001. Esqueleto
 
-> Estado: aprobada por la propietaria el 2026-12-30, con la clarificación y el [plan](plan.md). En [tareas](tasks.md)
+> Estado: aprobada por la propietaria el 2026-12-30, con la clarificación y el [plan](plan.md). **Hecha el 2026-12-31**: [validación](validacion.md)
 
 «El común» es el repositorio que comparten los programas 3D, `OGR-Core3D`.
 

@@ -10,14 +10,14 @@ Tarea T19. Hecha el 2026-12-31, primero sobre el commit `871b6a3`, con el común
 |---|---|
 | Windows 11, el equipo de referencia | 65 de 65, «vale para publicar» |
 | Una copia nueva, siguiendo `AGENTS.md` | Lo mismo, en unos seis minutos |
-| Windows, Ubuntu 22.04 y Mac, en [GitHub](https://github.com/samuelsl27/OGR-Slip3D/actions/runs/52978926539) | 64 de 65. La que falta es la de tiempo, que allí se salta |
+| Windows, Ubuntu 22.04 y Mac, en GitHub, [con la v0.1.0](https://github.com/samuelsl27/OGR-Slip3D/actions/runs/52978926539) y [con la v0.1.1](https://github.com/samuelsl27/OGR-Slip3D/actions/runs/52997134423) | 64 de 65. La que falta es la de tiempo, que allí se salta |
 | `cargo fmt --check` y `cargo clippy --all-targets` | Sin avisos |
 
 ## El tiempo
 
 | Qué | Como mucho | Medido |
 |---|---|---|
-| Abrir el programa, con los dos motores | 2 s | 0,66 s de mediana, de 0,64 a 0,70 en cinco pasadas |
+| Abrir el programa, con los dos motores | 2 s | 0,66 s de mediana, de 0,64 a 0,70 en cinco pasadas, con la v0.1.0. Con la v0.1.1 tarda lo mismo: 1,13 s frente a 1,11 s, alternando las dos con el equipo ocupado en otros cálculos |
 
 La ventana vacía del común, sin este programa, tarda 0,57 s en el mismo equipo.
 
@@ -52,7 +52,7 @@ RF-21 se retiró. Los casos límite de la [especificación](spec.md#casos-límit
 | Pregunta | Qué ha salido |
 |---|---|
 | 1. ¿Se juntan los dos motores, y cuánto se repite? | **Sí**, en Windows, en Linux y en Mac. En Windows el del común ocupa 262 kB y el de aquí 250 kB. El de aquí no lleva todavía nada suyo: esos 250 kB son lo que se repite |
-| 2. ¿Basta una etiqueta para Rust y para Python? | **Sí.** En los tres sistemas las dos partes reciben el mismo commit, `70c5852` |
+| 2. ¿Basta una etiqueta para Rust y para Python? | **Sí.** En los tres sistemas las dos partes reciben el mismo commit: `70c5852` con la v0.1.0, y `a53875e` con la v0.1.1 |
 | 3. ¿Puede este repositorio leer el común en GitHub? | **Sí**, porque es público |
 
 Lo que significa para el reparto está en el [ADR-0001](https://github.com/samuelsl27/OGR-Core3D/blob/v0.1.1/docs/decisiones/ADR-0001-cinco-repositorios-y-un-lenguaje-por-capa.md#lo-que-ha-salido-de-la-especificación-001) del común.
