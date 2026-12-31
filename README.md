@@ -24,7 +24,7 @@ The ground model, the window and the files come from the repository the 3D progr
 
 [`AGENTS.md`](AGENTS.md) has the orders to prepare, compile, test and open it, in Spanish. It needs
 Python 3.14 and Rust 1.99. It is made for Windows 11 and for 64-bit Linux with glibc 2.34 or later
-(Ubuntu 22.04, Debian 12). So far it has only been tried on Windows. What changes from one version to
+(Ubuntu 22.04, Debian 12). So far it has been tried on Windows 11 and on Ubuntu 22.04. What changes from one version to
 the next is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Where to read

@@ -36,11 +36,13 @@ En orden de dependencia. Media hora como mucho cada una, la prueba primero, y se
   - Hecho cuando: está escrito, da las mismas órdenes que `AGENTS.md`, y consta que no se ha podido comprobar allí.
 - [x] **T15** `AGENTS.md` con cómo se compila, se enlaza y se prueba, `README`, `CHANGELOG.md` y `THIRD_PARTY.md`. RF-11
   - Hecho cuando: siguiéndolo desde una copia nueva se llega a la ventana, y ya no dice «se enlazará».
-- [ ] **T16** Todas las pruebas en Linux, y ver el programa en Windows y en Linux, en los dos idiomas y los dos temas. Linux, en las máquinas de GitHub. Espera a Común T39, porque allí se pide el común por su etiqueta
+- [x] **T16** Todas las pruebas en Linux, y ver el programa en Windows y en Linux, en los dos idiomas y los dos temas. Linux, en las máquinas de GitHub. Espera a Común T39, porque allí se pide el común por su etiqueta
   - Hecho cuando: pasan todas, y la lista de interfaz está marcada.
-- [ ] **T17** Soltar la carpeta y fijar la etiqueta v0.1.0 del común. RF-9 a RF-12. Espera a Común T39
+- [x] **T17** Soltar la carpeta y fijar la etiqueta v0.1.0 del común. RF-9 a RF-12. Espera a Común T39
   - Hecho cuando: se instala desde GitHub por los dos caminos, y la pasada completa en Windows y en Linux dice «vale para publicar».
 - [x] **T18** Romper a propósito, una a una, las pruebas del reparto. RF-18
   - Hecho cuando: está escrito qué dijo cada una, y todo vuelve a verde. En [faltas](faltas.md).
+- [x] **T20** Pasar a la v0.1.1 del común, que pone el nombre del programa en la barra de tareas de Windows. Añadida el 2026-12-31, al validar
+  - Hecho cuando: la piden Rust y Python, pasan todas las pruebas, y el botón de la barra dice «OGR Slip3D».
 - [ ] **T19** Validación final. Todos los requisitos. Espera a que se cierre la 001 del común
   - Hecho cuando: cada requisito tiene su prueba en verde, el tiempo está medido, está escrito cuánto ocupa cada motor y cuánto se repite, y qué ha salido de las tres preguntas, aquí y en el ADR-0001 del común; y la especificación está en `spec/completed/`.

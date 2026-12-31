@@ -112,10 +112,12 @@ El paquete de Python de este programa se llama `ogr_slip3d`, como `ogr_slip2d` e
 
 La ventana es la del común, que lleva su propia lista de comprobación. Aquí se mira:
 
-- [ ] El nombre del programa se ve en el título, en «Acerca de» y en la barra de tareas.
-- [ ] «Acerca de» enseña los dos motores, y dice si el común está enlazado.
-- [ ] Cada texto propio está en inglés y en español, y cabe en los dos.
-- [ ] Se ve bien en claro y en oscuro.
+- [x] El nombre del programa se ve en el título, en «Acerca de» y en la barra de tareas.
+- [x] «Acerca de» enseña los dos motores, y dice si el común está enlazado.
+- [x] Cada texto propio está en inglés y en español, y cabe en los dos.
+- [x] Se ve bien en claro y en oscuro.
+
+**Vista el 2026-12-31** en los dos idiomas y los dos temas: en Windows 11, y en Ubuntu 22.04 con las capturas que hacen las máquinas de GitHub. El nombre en la barra de tareas de Windows, con la v0.1.1 del común: con la v0.1.0 decía «Python».
 
 ## Casos límite
 

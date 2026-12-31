@@ -23,7 +23,7 @@ El modelo del terreno, la ventana y los archivos vienen del repositorio que comp
 
 Las órdenes para prepararlo, compilarlo, probarlo y abrirlo están en [`AGENTS.md`](AGENTS.md). Pide
 Python 3.14 y Rust 1.99. Está pensado para Windows 11 y para Linux de 64 bits con glibc 2.34 o posterior
-(Ubuntu 22.04, Debian 12). Por ahora solo se ha probado en Windows. Lo que cambia de una versión a otra
+(Ubuntu 22.04, Debian 12). Por ahora se ha probado en Windows 11 y en Ubuntu 22.04. Lo que cambia de una versión a otra
 está en el [registro de cambios](CHANGELOG.md).
 
 ## Dónde leer
