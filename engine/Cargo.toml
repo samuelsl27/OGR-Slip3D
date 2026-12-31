@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Samuel Sáez López
+#
+# The engine of OGR Slip3D, with pieces of the shared repository inside. This
+# package is its door to Python. The method will be in pieces of its own, in
+# folders beside src/.
+
+[package]
+name = "ogr-slip3d-engine"
+description = "The engine of OGR Slip3D: the module ogr_slip3d_engine._native"
+version = "0.0.1-dev.0"
+edition = "2021"
+rust-version = "1.99"
+license = "AGPL-3.0-or-later"
+authors = ["Samuel Sáez López"]
+repository = "https://github.com/samuelsl27/OGR-Slip3D"
+publish = false
+
+[lib]
+name = "ogr_slip3d_engine"
+crate-type = ["cdylib"]
+# it is tested from Python: tests/test_engine*.py
+test = false
+doctest = false
+
+# The tag is the same one as in ../common.txt and in ../app/pyproject.toml.
+[dependencies]
+ogr3d-base = { git = "https://github.com/samuelsl27/OGR-Core3D", tag = "v0.1.0" }
+ogr3d-door = { git = "https://github.com/samuelsl27/OGR-Core3D", tag = "v0.1.0" }
+ogr3d-terrain = { git = "https://github.com/samuelsl27/OGR-Core3D", tag = "v0.1.0" }
+# the version that the shared repository uses: there can only be one
+pyo3 = { version = "0.30.1", features = ["extension-module"] }
+
+[build-dependencies]
+ogr3d-base = { git = "https://github.com/samuelsl27/OGR-Core3D", tag = "v0.1.0" }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[profile.release]
+codegen-units = 1
+lto = "fat"

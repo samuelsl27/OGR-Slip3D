@@ -5,8 +5,8 @@
 
 [Versión en español](README.es.md)
 
-> **Status: no code yet.** Its mission, method and roadmap are approved, and the first specification
-> comes next.
+> **Status: the skeleton, in progress.** It compiles, tests itself and opens its window. It computes
+> nothing yet.
 
 ## What it will do
 
@@ -20,6 +20,13 @@ as [OGR Slip2D](https://github.com/samuelsl27/OGR-Slip2D).
 
 The ground model, the window and the files come from the repository the 3D programs share.
 
+## How to build it
+
+[`AGENTS.md`](AGENTS.md) has the orders to prepare, compile, test and open it, in Spanish. It needs
+Python 3.14 and Rust 1.99. It is made for Windows 11 and for 64-bit Linux with glibc 2.34 or later
+(Ubuntu 22.04, Debian 12). So far it has only been tried on Windows. What changes from one version to
+the next is in [`CHANGELOG.md`](CHANGELOG.md).
+
 ## Where to read
 
 The working documents are in Spanish:
@@ -31,7 +38,7 @@ The working documents are in Spanish:
 ## Licence
 
 **GNU Affero General Public License v3.0 or later** (AGPL-3.0-or-later). The full text is in
-[`LICENSE`](LICENSE).
+[`LICENSE`](LICENSE), and the works of others that it uses, in [`THIRD_PARTY.md`](THIRD_PARTY.md).
 
 - You may use it freely, **including for professional engineering work**, and bill that work
   without paying or publishing anything.

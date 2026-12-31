@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Samuel Sáez López
+#
+# The shared repository, by its tag: the same one as in engine/Cargo.toml and in
+# app/pyproject.toml. Installing this compiles it, and needs Rust. It is installed
+# with --no-deps, and it is never looked for by its name alone.
+ogr3d-core @ git+https://github.com/samuelsl27/OGR-Core3D@refs/tags/v0.1.0#subdirectory=core
+ogr3d-engine @ git+https://github.com/samuelsl27/OGR-Core3D@refs/tags/v0.1.0#subdirectory=engine/python
+ogr3d-gui @ git+https://github.com/samuelsl27/OGR-Core3D@refs/tags/v0.1.0#subdirectory=gui

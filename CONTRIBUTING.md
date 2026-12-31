@@ -7,8 +7,8 @@ Licence: **AGPL-3.0-or-later**. Contributions are accepted under the terms in [`
 same agreement as the rest of the suite. Read it before your first pull request, and add your line to
 [`CONTRIBUTORS.md`](CONTRIBUTORS.md).
 
-There is no code yet. How to build it and run its tests will be written here with the first
-specification.
+How to prepare, build and test it is in [`AGENTS.md`](AGENTS.md), in Spanish. Every run of the tests ends
+saying whether the result is good to publish.
 
 ## What a change must satisfy
 

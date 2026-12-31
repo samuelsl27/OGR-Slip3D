@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Samuel Sáez López
+[build-system]
+requires = ["maturin==1.17.3"]
+build-backend = "maturin"
+
+[project]
+name = "ogr-slip3d-engine"
+description = "The compiled engine of OGR Slip3D"
+requires-python = "==3.14.*"
+license = "AGPL-3.0-or-later"
+authors = [{name = "Samuel Sáez López"}]
+# that of the engine, in Cargo.toml
+dynamic = ["version"]
+dependencies = ["numpy>=2.6.0,<3"]
+
+[project.optional-dependencies]
+# What compiles it by hand: the same as above. The program does not need it.
+test = ["maturin==1.17.3"]
+
+[tool.maturin]
+module-name = "ogr_slip3d_engine._native"
+python-source = "."
+# the list of what is inside, with the folders of the computer that compiled it
+sbom = {rust = false}

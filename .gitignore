@@ -1,6 +1,8 @@
 # Python
 __pycache__/
 *.py[cod]
+*.so
+*.pdb
 .venv/
 *.egg-info/
 build/
@@ -17,3 +19,6 @@ Thumbs.db
 
 # Claude Code: personal settings. The project skills in .claude/skills are versioned
 .claude/settings.local.json*
+
+# The shared repository, linked from its folder (tools/link.py there)
+.linked/

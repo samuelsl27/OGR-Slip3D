@@ -35,6 +35,6 @@ La primera entrega es menos que la fase 1. Está en la [hoja de ruta](roadmap.md
 
 ## Lo general está en el común
 
-Los principios, la tecnología, los convenios y la guía de interfaz son los del repositorio común (`OGR-Core3D`), en la versión que este programa fija. **No se copian aquí.** Se enlazarán cuando ese repositorio exista y tenga su primera etiqueta.
+Los principios, la tecnología, los convenios y la guía de interfaz son los del repositorio común (`OGR-Core3D`), en la versión que este programa fija. **No se copian aquí**: los enlaces están en [`AGENTS.md`](../../AGENTS.md#qué-leer-y-en-qué-orden).
 
 Lo propio de este programa son tres documentos: esta misión, su [método](metodo.md) y su [hoja de ruta](roadmap.md).

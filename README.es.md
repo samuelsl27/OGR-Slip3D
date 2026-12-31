@@ -5,8 +5,7 @@
 
 [English version](README.md)
 
-> **Estado: sin código.** Su misión, su método y su hoja de ruta están aprobados, y lo siguiente es la
-> primera especificación.
+> **Estado: el esqueleto, en curso.** Se compila, se prueba y abre su ventana. Todavía no calcula nada.
 
 ## Qué hará
 
@@ -20,6 +19,13 @@ mismo que [OGR Slip2D](https://github.com/samuelsl27/OGR-Slip2D).
 
 El modelo del terreno, la ventana y los archivos vienen del repositorio que comparten los programas 3D.
 
+## Cómo se compila
+
+Las órdenes para prepararlo, compilarlo, probarlo y abrirlo están en [`AGENTS.md`](AGENTS.md). Pide
+Python 3.14 y Rust 1.99. Está pensado para Windows 11 y para Linux de 64 bits con glibc 2.34 o posterior
+(Ubuntu 22.04, Debian 12). Por ahora solo se ha probado en Windows. Lo que cambia de una versión a otra
+está en el [registro de cambios](CHANGELOG.md).
+
 ## Dónde leer
 
 - [Misión](spec/constitution/mission.md)
@@ -29,7 +35,7 @@ El modelo del terreno, la ventana y los archivos vienen del repositorio que comp
 ## Licencia
 
 **GNU Affero General Public License v3.0 o posterior** (AGPL-3.0-or-later). El texto completo está en
-[`LICENSE`](LICENSE).
+[`LICENSE`](LICENSE), y las obras de otros que usa, en [`THIRD_PARTY.md`](THIRD_PARTY.md) (en inglés).
 
 - Se puede usar libremente, **también para trabajo profesional de ingeniería**, y cobrar ese trabajo
   sin pagar ni publicar nada.

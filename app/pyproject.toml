@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Samuel Sáez López
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ogr-slip3d"
+description = "OGR Slip3D: stability of slopes in 3D by limit equilibrium"
+requires-python = "==3.14.*"
+license = "AGPL-3.0-or-later"
+authors = [{name = "Samuel Sáez López"}]
+dynamic = ["version"]
+# The number of the tag in ../common.txt and in ../engine/Cargo.toml. The packages
+# are installed first, from that tag or from a folder: their names are free in the
+# public store of Python, and anybody could take them.
+dependencies = [
+    "ogr3d-core==0.1.0",
+    "ogr3d-engine==0.1.0",
+    "ogr3d-gui==0.1.0",
+    # its own, always of the same version
+    "ogr-slip3d-engine==0.0.1.dev0",
+]
+
+[project.gui-scripts]
+ogr-slip3d = "ogr_slip3d.__main__:main"
+
+[project.optional-dependencies]
+# The runner of the tests and its leak check, in the version that the shared
+# repository uses. The program does not need it.
+test = ["ogr-core @ git+https://github.com/samuelsl27/OGR-Core@refs/tags/v0.2.39"]
+
+[tool.setuptools.dynamic]
+version = {attr = "ogr_slip3d.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["ogr_slip3d*"]

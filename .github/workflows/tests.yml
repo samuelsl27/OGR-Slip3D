@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Samuel Sáez López
 #
-# There is no code yet: these jobs only say whether GitHub's machines start. Specification 001
-# replaces them with the real tests, on one Python version.
+# All the tests with every change, prepared with the orders of AGENTS.md. On a Mac
+# only for a version, or by hand. OGR-Core3D, the shared repository, is brought first,
+# in the version that is asked for, and left beside this one: whoever asks GitHub for
+# it, pip, Rust or git, is given that folder.
 name: tests
 
 on:
@@ -14,39 +17,110 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUST: "1.99.1"
+  SHARED: https://github.com/samuelsl27/OGR-Core3D
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+  # what each thread was doing, if Python itself stops
+  PYTHONFAULTHANDLER: "1"
+  # Rust asks git, which knows of that folder, and does not go by itself
+  CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+
+defaults:
+  run:
+    shell: bash
+    working-directory: OGR-Slip3D
+
 jobs:
-  hello:
-    name: Hello (${{ matrix.os }})
+  tests:
+    name: Tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        # ubuntu-22.04 is the oldest Linux that is promised. GitHub takes it away on
+        # 17 April 2027: https://github.com/actions/runner-images/issues/14254
+        os: ${{ fromJSON((github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v'))
+          && '["windows-latest", "ubuntu-22.04", "macos-15"]' || '["windows-latest", "ubuntu-22.04"]') }}
     steps:
-      - run: echo "Hello from ${{ runner.os }}"
+      - uses: actions/checkout@v7
+        with:
+          path: OGR-Slip3D
+          # the whole history: there are tests that read it
+          fetch-depth: 0
 
-  hello-mac:
-    # Mac only for a release, or by hand.
-    name: Hello (macOS)
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
-    runs-on: macos-15
-    timeout-minutes: 5
-    steps:
-      - run: echo "Hello from ${{ runner.os }}"
+      - name: The version of OGR-Core3D that is asked for
+        id: asked
+        run: echo "tag=$(sed -n 's|^ogr3d-core @ .*@\(refs/tags/v[0-9.]*\)#.*|\1|p' common.txt)" >> "$GITHUB_OUTPUT"
 
-  common:
-    # While both repositories are private, a job's own token should not reach the shared one.
-    # This says what really happens. It does not fail: the answer is the result.
-    name: Can this repository read OGR-Core3D?
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v7
+        with:
+          repository: samuelsl27/OGR-Core3D
+          ref: ${{ steps.asked.outputs.tag }}
+          path: OGR-Core3D
+          # with all its tags: a test says how many this one is behind
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Whoever asks GitHub for OGR-Core3D is given that folder
         run: |
-          if gh api repos/samuelsl27/OGR-Core3D --jq .full_name; then
-            echo "::notice::It can read OGR-Core3D"
-          else
-            echo "::warning::It cannot read OGR-Core3D"
-          fi
+          folder="$(python -c 'from pathlib import Path; print(Path("../OGR-Core3D").resolve().as_uri())')"
+          git config --global "url.$folder.insteadOf" "$SHARED"
+
+      - name: Rust
+        run: |
+          rustup toolchain install "$RUST" --profile minimal
+          rustup default "$RUST"
+
+      - name: What Qt needs from Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libegl1 libgl1 libxkbcommon-x11-0 libdbus-1-3 \
+            libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
+            libxcb-randr0 libxcb-render-util0 libxcb-shape0 \
+            libxcb-xinerama0 libxcb-cursor0
+
+      - name: A Python for this repository
+        run: |
+          python -m venv .venv
+          echo "${{ github.workspace }}/OGR-Slip3D/.venv/${{ runner.os == 'Windows' && 'Scripts' || 'bin' }}" >> "$GITHUB_PATH"
+
+      - name: OGR-Core3D, compiled from its tag
+        run: python -m pip install --no-deps -r common.txt
+
+      - name: Libraries
+        run: python -m pip install --only-deps "./app[test]" "./engine[test]"
+
+      - name: The engine
+        run: python -m maturin develop --release --skip-install -m engine/Cargo.toml
+
+      - name: Tests
+        run: python tests/_runner.py
+
+      - name: Pictures of the window, for a person to look at
+        if: runner.os == 'Linux' && !cancelled()
+        env:
+          PYTHONPATH: app:engine
+          QT_QPA_PLATFORM: xcb
+        run: |
+          sudo apt-get install -y --no-install-recommends xvfb xauth
+          xvfb-run --auto-servernum --server-args "-screen 0 1366x768x24" \
+            python ../OGR-Core3D/tools/pictures.py ogr_slip3d.program:PROGRAM pictures
+
+      - uses: actions/upload-artifact@v7
+        if: runner.os == 'Linux' && !cancelled()
+        with:
+          name: pictures
+          path: OGR-Slip3D/pictures
+          if-no-files-found: error
