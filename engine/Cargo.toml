@@ -25,14 +25,14 @@ doctest = false
 
 # The tag is the same one as in ../common.txt and in ../app/pyproject.toml.
 [dependencies]
-ogr3d-base = { git = "https://github.com/samuelsl27/OGR-Core3D", tag = "v0.1.0" }
-ogr3d-door = { git = "https://github.com/samuelsl27/OGR-Core3D", tag = "v0.1.0" }
-ogr3d-terrain = { git = "https://github.com/samuelsl27/OGR-Core3D", tag = "v0.1.0" }
+ogr3d-base = { git = "https://github.com/samuelsl27/OGR-Core3D", tag = "v0.1.1" }
+ogr3d-door = { git = "https://github.com/samuelsl27/OGR-Core3D", tag = "v0.1.1" }
+ogr3d-terrain = { git = "https://github.com/samuelsl27/OGR-Core3D", tag = "v0.1.1" }
 # the version that the shared repository uses: there can only be one
 pyo3 = { version = "0.30.1", features = ["extension-module"] }
 
 [build-dependencies]
-ogr3d-base = { git = "https://github.com/samuelsl27/OGR-Core3D", tag = "v0.1.0" }
+ogr3d-base = { git = "https://github.com/samuelsl27/OGR-Core3D", tag = "v0.1.1" }
 
 [lints.rust]
 unsafe_code = "forbid"

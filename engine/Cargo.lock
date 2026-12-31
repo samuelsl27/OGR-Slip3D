@@ -100,13 +100,13 @@ dependencies = [
 
 [[package]]
 name = "ogr3d-base"
-version = "0.1.0"
-source = "git+https://github.com/samuelsl27/OGR-Core3D?tag=v0.1.0#70c58523c519cc2add31cacb64778e31100df55c"
+version = "0.1.1"
+source = "git+https://github.com/samuelsl27/OGR-Core3D?tag=v0.1.1#a53875e13e4c0257faba9760c9ad7f955fdc7521"
 
 [[package]]
 name = "ogr3d-door"
-version = "0.1.0"
-source = "git+https://github.com/samuelsl27/OGR-Core3D?tag=v0.1.0#70c58523c519cc2add31cacb64778e31100df55c"
+version = "0.1.1"
+source = "git+https://github.com/samuelsl27/OGR-Core3D?tag=v0.1.1#a53875e13e4c0257faba9760c9ad7f955fdc7521"
 dependencies = [
  "numpy",
  "ogr3d-base",
@@ -115,8 +115,8 @@ dependencies = [
 
 [[package]]
 name = "ogr3d-terrain"
-version = "0.1.0"
-source = "git+https://github.com/samuelsl27/OGR-Core3D?tag=v0.1.0#70c58523c519cc2add31cacb64778e31100df55c"
+version = "0.1.1"
+source = "git+https://github.com/samuelsl27/OGR-Core3D?tag=v0.1.1#a53875e13e4c0257faba9760c9ad7f955fdc7521"
 dependencies = [
  "ogr3d-base",
 ]

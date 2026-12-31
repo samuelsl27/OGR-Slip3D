@@ -15,9 +15,9 @@ dynamic = ["version"]
 # are installed first, from that tag or from a folder: their names are free in the
 # public store of Python, and anybody could take them.
 dependencies = [
-    "ogr3d-core==0.1.0",
-    "ogr3d-engine==0.1.0",
-    "ogr3d-gui==0.1.0",
+    "ogr3d-core==0.1.1",
+    "ogr3d-engine==0.1.1",
+    "ogr3d-gui==0.1.1",
     # its own, always of the same version
     "ogr-slip3d-engine==0.0.1.dev0",
 ]
