@@ -15,9 +15,9 @@ dynamic = ["version"]
 # are installed first, from that tag or from a folder: their names are free in the
 # public store of Python, and anybody could take them.
 dependencies = [
-    "ogr3d-core==0.1.1",
-    "ogr3d-engine==0.1.1",
-    "ogr3d-gui==0.1.1",
+    "ogr3d-core==0.1.2",
+    "ogr3d-engine==0.1.2",
+    "ogr3d-gui==0.1.2",
     # its own, always of the same version
     "ogr-slip3d-engine==0.0.1.dev0",
 ]
@@ -26,9 +26,9 @@ dependencies = [
 ogr-slip3d = "ogr_slip3d.__main__:main"
 
 [project.optional-dependencies]
-# The runner of the tests and its leak check, in the version that the shared
-# repository uses. The program does not need it.
-test = ["ogr-core @ git+https://github.com/samuelsl27/OGR-Core@refs/tags/v0.2.39"]
+# Nothing: the runner of the tests comes with ogr3d-core, which says its version. The
+# order that prepares the repository names it.
+test = []
 
 [tool.setuptools.dynamic]
 version = {attr = "ogr_slip3d.__version__"}

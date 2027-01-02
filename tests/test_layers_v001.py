@@ -54,9 +54,11 @@ class TestOtherPrograms:
                      f"ogr-gui {address}/OGR-GUI@refs/tags/v0.2.11"):
             text = f'[project]\ndependencies = ["numpy", "ogr3d-core==1.0.0", "{line}"]\n'
             assert _others("app/pyproject.toml", text) == [f"app/pyproject.toml: it asks for {line}"], line
-        for extra, count in (("test", 0), ("more", 1)):
-            text = f'[project.optional-dependencies]\n{extra} = ["ogr-core {address}/OGR-Core@refs/tags/v0.2.39"]\n'
-            assert len(_others("app/pyproject.toml", text)) == count, extra
+        # nor for the tests: it comes with the shared repository
+        line = f"ogr-core {address}/OGR-Core@refs/tags/v0.2.39"
+        for extra in ("test", "more"):
+            text = f'[project.optional-dependencies]\n{extra} = ["numpy", "{line}"]\n'
+            assert _others("app/pyproject.toml", text) == [f"app/pyproject.toml: it asks for {line}"], extra
 
     def test_in_rust(self):
         tables = ("dependencies", "build-dependencies", "target.'cfg(windows)'.dependencies", "workspace.dependencies")

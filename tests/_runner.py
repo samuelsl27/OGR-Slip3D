@@ -19,6 +19,7 @@ from __future__ import annotations
 import re
 import sys
 import tomllib
+from importlib import metadata
 from pathlib import Path
 
 _TESTS = Path(__file__).resolve().parent
@@ -26,6 +27,7 @@ _ROOT = _TESTS.parent
 # This tree first, before an installed copy can answer for it.
 sys.path[:0] = [str(_ROOT / folder) for folder in ("app", "engine")]
 
+from ogr3d_core import engines  # noqa: E402
 from ogr3d_core.checks import verdict  # noqa: E402
 from ogr3d_gui import testing  # noqa: E402
 
@@ -37,9 +39,15 @@ LABEL = "ogr-slip3d"
 
 
 def pinned() -> dict:
-    """``{"ogr_core": version}``, from the tag in ``app/pyproject.toml``."""
-    data = tomllib.loads((_ROOT / "app" / "pyproject.toml").read_text(encoding="utf-8"))
-    for wanted in data["project"]["optional-dependencies"]["test"]:
+    """``{"ogr_core": version}``, from the tag that the shared repository asks for.
+    Linked, its package does not say what it needs, and the file it is made from does."""
+    shared = engines.linked()
+    if shared:
+        data = tomllib.loads((shared / "core" / "pyproject.toml").read_text(encoding="utf-8"))
+        asked = data["project"]["dependencies"]
+    else:
+        asked = metadata.requires("ogr3d-core") or []
+    for wanted in asked:
         found = re.fullmatch(r"ogr-core @ git\+https://\S+@refs/tags/v(\d+\.\d+\.\d+)", wanted)
         if found:
             return {"ogr_core": found.group(1)}
@@ -48,7 +56,7 @@ def pinned() -> dict:
 
 if __name__ == "__main__":
     if not pinned():
-        print("app/pyproject.toml does not ask for ogr-core by a tag in its 'test' extra: "
-              "there is nothing to check the runner's core against.")
+        print("The shared repository does not ask for ogr-core by a tag: there is nothing to "
+              "check the one that is installed against.")
         sys.exit(2)
     sys.exit(verdict.cli(_TESTS, own=OWN, shared=SHARED, pinned=pinned(), label=LABEL, **testing.config()))

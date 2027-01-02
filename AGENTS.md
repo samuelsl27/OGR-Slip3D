@@ -10,7 +10,7 @@ Autor: Samuel Sáez López. Licencia: AGPL-3.0-or-later.
 
 1. Este archivo.
 2. La [hoja de ruta](spec/constitution/roadmap.md): qué hay en curso y qué toca.
-3. **En el común**, en la versión que este programa fija: su [`AGENTS.md`](https://github.com/samuelsl27/OGR-Core3D/blob/v0.1.1/AGENTS.md) y sus [principios](https://github.com/samuelsl27/OGR-Core3D/blob/v0.1.1/spec/constitution/principles.md), que valen también aquí. Su [tecnología](https://github.com/samuelsl27/OGR-Core3D/blob/v0.1.1/spec/constitution/tech-stack.md), si se toca una biblioteca. Los [convenios](https://github.com/samuelsl27/OGR-Core3D/blob/v0.1.1/spec/constitution/convenios.md), si se toca un signo o una unidad. La [guía de interfaz](https://github.com/samuelsl27/OGR-Core3D/blob/v0.1.1/spec/constitution/guia-de-interfaz.md), si se toca la ventana. No se copian, y los demás documentos remiten a esta lista.
+3. **En el común**, en la versión que este programa fija: su [`AGENTS.md`](https://github.com/samuelsl27/OGR-Core3D/blob/v0.1.2/AGENTS.md) y sus [principios](https://github.com/samuelsl27/OGR-Core3D/blob/v0.1.2/spec/constitution/principles.md), que valen también aquí. Su [tecnología](https://github.com/samuelsl27/OGR-Core3D/blob/v0.1.2/spec/constitution/tech-stack.md), si se toca una biblioteca. Los [convenios](https://github.com/samuelsl27/OGR-Core3D/blob/v0.1.2/spec/constitution/convenios.md), si se toca un signo o una unidad. La [guía de interfaz](https://github.com/samuelsl27/OGR-Core3D/blob/v0.1.2/spec/constitution/guia-de-interfaz.md), si se toca la ventana. No se copian, y los demás documentos remiten a esta lista.
 4. La [misión](spec/constitution/mission.md) y el [método](spec/constitution/metodo.md) de este programa.
 5. La especificación en la que se vaya a trabajar.
 
@@ -81,7 +81,7 @@ python -m pip install --no-index --no-deps --find-links <carpeta> ogr3d-core ogr
 python -m pip install ogr-slip3d
 ```
 
-La primera orden no busca nada fuera de la carpeta. La segunda baja las bibliotecas que faltan, y para una de ellas, OGR-GUI, necesita git. Después se abre con `ogr-slip3d`.
+La primera orden no busca nada fuera de la carpeta. La segunda baja las bibliotecas que faltan, y para dos de ellas, OGR-Core y OGR-GUI, necesita git. Después se abre con `ogr-slip3d`.
 
 Los paquetes del común los hace su `tools/packages.py`. Los de este programa los hace, por ahora, solo la prueba que lo instala así (`tests/test_install_v001.py`): repartirlo es de la especificación 006.
 

@@ -16,7 +16,8 @@ from _pinned import PACKAGES, SHARED
 
 _OWN = {"ogr_slip3d", "ogr_slip3d_engine"}
 _SHARED = {name.replace("-", "_") for name in PACKAGES}
-#: The packages of the suite that can be used, and those that only the tests can.
+#: The packages of the suite that can be used, and those that only the tests can. These
+#: come with the shared repository, which says their version: nothing here asks for them.
 _ALLOWED, _IN_TESTS = _OWN | _SHARED | {"ogr_ui"}, {"ogr_core"}
 #: The name of a module written as a text: it can be loaded that way.
 _MODULE = re.compile(r"ogr\w*[^\W_](?:\.\w+)*", re.ASCII)
@@ -36,10 +37,9 @@ def others(root: Path) -> list[str]:
     for path in files(root, "pyproject.toml"):
         project = tomllib.loads(path.read_text(encoding="utf-8")).get("project", {})
         extras = project.get("optional-dependencies", {})
-        wanted = [(line, set()) for line in project.get("dependencies", ())]
-        wanted += [(line, _IN_TESTS if extra == "test" else set()) for extra in extras for line in extras[extra]]
-        found += [f"{path.relative_to(root).as_posix()}: it asks for {line}" for line, more in wanted
-                  if _other_package(line, _OWN | _SHARED | more)]
+        wanted = [*project.get("dependencies", ()), *(line for extra in extras.values() for line in extra)]
+        found += [f"{path.relative_to(root).as_posix()}: it asks for {line}" for line in wanted
+                  if _other_package(line, _OWN | _SHARED)]
     for path, name, how in _crates(root):
         said = f"{path.relative_to(root).as_posix()}: it asks for {name}"
         if "path" in how and not (path.parent / how["path"]).resolve().is_relative_to(root.resolve()):
